@@ -1,0 +1,11 @@
+/* input[type="date"]::before {
+    content: attr(data-placeholder);
+    width: 100%;
+    color: #888;
+}
+
+/* 포커스되거나 날짜가 선택되면 가짜 placeholder 숨김 */
+/* input[type="date"]:focus::before,
+input[type="date"]:valid::before {
+    display: none;
+} */ */
