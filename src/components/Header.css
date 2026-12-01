@@ -1,7 +1,20 @@
-.Header h2{
-    color: brown;
+.Header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #ded6c1;
 }
 
-.Header h1{
-    color: burlywood;
+.Header h2 {
+  font-size: 15px;
+  font-weight: 600;
+  color: #8c8474;
+}
+
+.Header h1 {
+  font-size: 26px;
+  font-weight: 800;
+  color: #5e5345;
+  letter-spacing: -0.5px;
 }

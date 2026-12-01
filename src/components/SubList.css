@@ -1,0 +1,45 @@
+.SubList {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.SubList .list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.SubList h4 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #8c8474;
+}
+
+.SubList .list-header input {
+    width: 240px;
+    padding: 9px 14px;
+    border: 1px solid #cfc6b1;
+    border-radius: 10px;
+    font-size: 14px;
+    color: #3a352d;
+    background-color: #fcfbf7;
+    outline: none;
+    transition: border-color 0.15s ease;
+}
+
+.SubList .list-header input::placeholder {
+    color: #a39b8a;
+}
+
+.SubList .list-header input:focus {
+    background-color: #ffffff;
+    border-color: #8a7b66;
+}
+
+.SubList .subs-wrapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 12px;
+}

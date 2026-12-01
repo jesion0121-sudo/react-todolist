@@ -1,62 +1,71 @@
-// ===== 자주 쓰는 서비스 이름표 (내가 지은 이름: KNOWN_NAMES) =====
-// 여기에 없는 사이트는 getNameFromUrl 에서 영어 이름으로 자동 변환돼요.
-const KNOWN_NAMES = {
-    'youtube.com': '유튜브',
-    'netflix.com': '넷플릭스',
-    'spotify.com': '스포티파이',
-    'coupang.com': '쿠팡',
-    'disneyplus.com': '디즈니플러스',
-    'tving.com': '티빙',
-    'wavve.com': '웨이브',
-    'watcha.com': '왓챠',
-    'notion.so': '노션',
-    'chatgpt.com': 'ChatGPT',
-    'claude.ai': 'Claude',
-    'apple.com': '애플',
-    'naver.com': '네이버',
-    'kakao.com': '카카오',
-    'melon.com': '멜론',
-    'genie.co.kr': '지니',
+// ===== 자주 쓰는 서비스 주소표 (이름 → URL) =====
+// 공백과 대소문자는 getUrlFromName에서 자동으로 정리해 비교합니다.
+const KNOWN_URLS = {
+    유튜브: 'https://www.youtube.com/',
+    youtube: 'https://www.youtube.com/',
+    넷플릭스: 'https://www.netflix.com/',
+    netflix: 'https://www.netflix.com/',
+    스포티파이: 'https://open.spotify.com/',
+    spotify: 'https://open.spotify.com/',
+    쿠팡: 'https://www.coupang.com/',
+    coupang: 'https://www.coupang.com/',
+    디즈니플러스: 'https://www.disneyplus.com/',
+    '디즈니+': 'https://www.disneyplus.com/',
+    disneyplus: 'https://www.disneyplus.com/',
+    티빙: 'https://www.tving.com/',
+    tving: 'https://www.tving.com/',
+    웨이브: 'https://www.wavve.com/',
+    wavve: 'https://www.wavve.com/',
+    왓챠: 'https://watcha.com/',
+    watcha: 'https://watcha.com/',
+    노션: 'https://www.notion.so/',
+    notion: 'https://www.notion.so/',
+    chatgpt: 'https://chatgpt.com/',
+    챗지피티: 'https://chatgpt.com/',
+    claude: 'https://claude.ai/',
+    클로드: 'https://claude.ai/',
+    애플: 'https://www.apple.com/',
+    apple: 'https://www.apple.com/',
+    네이버: 'https://www.naver.com/',
+    naver: 'https://www.naver.com/',
+    카카오: 'https://www.kakao.com/',
+    kakao: 'https://www.kakao.com/',
+    멜론: 'https://www.melon.com/',
+    melon: 'https://www.melon.com/',
+    지니: 'https://www.genie.co.kr/',
+    genie: 'https://www.genie.co.kr/',
 }
 
 // ===== 주소 다듬기: "youtube.com" → "https://youtube.com/" (잘못된 주소는 '') =====
 export function normalizeUrl(input) {
-    let text = String(input || '').trim() // [내장] trim() : 앞뒤 공백 제거
+    let text = String(input || '').trim()
     if (!text) return ''
 
-    // http:// 또는 https:// 로 시작하지 않으면 앞에 붙여요
     if (!/^https?:\/\//i.test(text)) {
         text = 'https://' + text
     }
 
     try {
-        const parsed = new URL(text) // [내장] URL : 주소를 부분별로 쪼개주는 도구
-        if (!parsed.hostname.includes('.')) return '' // 점이 없으면 진짜 사이트가 아님
+        const parsed = new URL(text)
+        if (!parsed.hostname.includes('.')) return ''
         return parsed.href
     } catch (error) {
         return ''
     }
 }
 
-// ===== 주소 → 서비스 이름 (한글 이름 우선, 없으면 영어) =====
-export function getNameFromUrl(input) {
-    const fullUrl = normalizeUrl(input)
-    if (!fullUrl) return ''
+// ===== 서비스 이름 → 주소 (목록에 없으면 '') =====
+export function getUrlFromName(name) {
+    const key = String(name || '').toLowerCase().replace(/\s+/g, '')
+    if (!key) return ''
+    return KNOWN_URLS[key] || ''
+}
 
-    const host = new URL(fullUrl).hostname.replace(/^www\./, '')
-
-    for (const key in KNOWN_NAMES) {
-        if (host === key || host.endsWith('.' + key)) {
-            return KNOWN_NAMES[key]
-        }
-    }
-
-    const parts = host.split('.')
-    let main = parts[parts.length - 2] || parts[0]
-    if (['co', 'com', 'or', 'ne', 'go'].includes(main) && parts.length >= 3) {
-        main = parts[parts.length - 3]
-    }
-    return main.charAt(0).toUpperCase() + main.slice(1)
+// ===== 구글 검색 주소 만들기: "유튜브" → "https://www.google.com/search?q=..." =====
+export function getGoogleSearchUrl(keyword) {
+    const query = String(keyword || '').trim()
+    if (!query) return ''
+    return `https://www.google.com/search?q=${encodeURIComponent(query)}`
 }
 
 // ===== 한 달 뒤 날짜: "2026-12-01" → "2027-01-01" (1월 31일 → 2월 28일) =====
@@ -64,7 +73,6 @@ export function addOneMonth(dateString) {
     if (!dateString) return ''
     const [year, month, day] = dateString.split('-').map(Number)
 
-    // 월은 0부터 시작하므로 month 를 그대로 넣으면 "다음 달"이에요
     const lastDayOfNextMonth = new Date(year, month + 1, 0).getDate()
     const target = new Date(year, month, Math.min(day, lastDayOfNextMonth))
 
@@ -87,4 +95,16 @@ export function formatPrice(price) {
     const n = Number(String(price).replace(/,/g, ''))
     if (Number.isNaN(n)) return String(price)
     return `${n.toLocaleString()}원`
+}
+
+
+// ===== 사이트 로고(파비콘) 주소 가져오기 =====
+export function getFaviconUrl(url) {
+    if (!url) return ''
+    try {
+        const host = new URL(url).hostname
+        return `https://www.google.com/s2/favicons?domain=${host}&sz=64`
+    } catch {
+        return ''
+    }
 }

@@ -1,0 +1,208 @@
+.SubItem {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background-color: #fcfbf7;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid #ded6c1;
+  box-shadow: 0 2px 8px rgba(102, 90, 72, 0.05);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
+}
+
+.SubItem:hover {
+  transform: translateY(-2px);
+  border-color: #cfc6b1;
+  box-shadow: 0 6px 14px rgba(102, 90, 72, 0.09);
+}
+
+/* 해지 상태: 팔레트 중 가장 짙은 베이지·토프 톤으로 다운 */
+.SubItem.canceled {
+  background-color: #ded6c1;
+  border-color: #cfc6b1;
+  box-shadow: none;
+  opacity: 0.72;
+  filter: grayscale(65%);
+}
+
+/* 1행: 재구독 날짜(좌) / 해지 버튼(우) */
+.SubItem .subcheckbox {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+}
+
+.SubItem .cancel {
+  padding: 3px 7px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 600;
+  background-color: #f3e2dc; /* 차분한 로즈 베이지 */
+  color: #b85d43; /* 테라코타 레드 */
+  white-space: nowrap;
+}
+
+.SubItem .cancel:hover {
+  background-color: #ebd1c8;
+}
+
+.SubItem.canceled .cancel {
+  background-color: #b7b09e;
+  color: #fcfbf7;
+}
+
+.SubItem .renewalDate {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+}
+
+.SubItem .renewal-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: #8c8474;
+}
+
+.SubItem .renewal-value {
+  font-size: 12px;
+  font-weight: 400;
+  color: #8c8474; /* 한국어(년, 월, 일) */
+}
+
+.SubItem .renewal-value .num {
+  font-size: 13px;
+  font-weight: 700;
+  color: #7d6e59; /* 숫자 강조 */
+}
+
+/* 2~5행: 로고, 이름, 금액, 구독일 */
+.SubItem .sub-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 0;
+}
+
+.SubItem .sub-logo {
+  width: 72px;
+  height: 72px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-bottom: 2px;
+  padding: 4px;
+}
+
+.SubItem .sub-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: -webkit-optimize-contrast;
+}
+
+.SubItem .logo-fallback {
+  font-size: 24px;
+  font-weight: 700;
+  color: #7d6e59;
+}
+
+.SubItem .content {
+  font-size: 15px;
+  font-weight: 800;
+  color: #3a352d;
+  letter-spacing: -0.3px;
+}
+
+.SubItem .price {
+  font-size: 13px;
+  font-weight: 600;
+  color: #5e574b;
+}
+
+.SubItem .firstDate {
+  font-size: 10px;
+  color: #8c8474;
+}
+
+/* 수정 모드 입력창 */
+.SubItem .edit-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.SubItem .edit-fields input {
+  width: 100%;
+  padding: 5px 8px;
+  border: 1px solid #cfc6b1;
+  border-radius: 6px;
+  font-size: 11px;
+  color: #3a352d;
+  background-color: #f7f3e9;
+  outline: none;
+}
+
+.SubItem .edit-fields input:focus {
+  border-color: #8a7b66;
+  background-color: #ffffff;
+}
+
+/* 6행: 이동(좌) / 수정·삭제(우) */
+.SubItem .btn-wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 8px;
+  border-top: 1px solid #ebe2cc;
+}
+
+.SubItem.canceled .btn-wrap {
+  border-top-color: #cfc6b1;
+}
+
+.SubItem .action-btns {
+  display: flex;
+  gap: 4px;
+}
+
+.SubItem .btn-wrap button {
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.SubItem .urlBtn {
+  background-color: #ebe2cc;
+  color: #5e5343;
+}
+
+.SubItem .urlBtn:hover {
+  background-color: #ded6c1;
+}
+
+.SubItem .updateBtn {
+  background-color: #f3ede0;
+  color: #5e574b;
+}
+
+.SubItem .updateBtn:hover {
+  background-color: #e5dec9;
+}
+
+.SubItem .deleteBtn {
+  background-color: #f3ede0;
+  color: #b85d43;
+}
+
+.SubItem .deleteBtn:hover {
+  background-color: #f3e2dc;
+}

@@ -1,12 +1,11 @@
 import React, { useRef, useState } from 'react'
 import './SubEditor.css'
-import { getNameFromUrl, normalizeUrl } from '../utils'
+import { getUrlFromName } from '../utils'
 
 const SubEditor = ({ onCreate }) => {
-  const [url, setUrl] = useState('') // 첫 입력창: 구독 주소(URL)
+  const [content, setContent] = useState('') // 첫 입력창: 구독 서비스 이름
   const [price, setPrice] = useState('')
 
-  // 오늘 날짜 설정하기
   const today = new Date()
   const todayString = [
     today.getFullYear(),
@@ -15,25 +14,23 @@ const SubEditor = ({ onCreate }) => {
   ].join('-')
 
   const [firstDate, setFirstDate] = useState(todayString)
-  const urlRef = useRef()
+  const contentRef = useRef()
   const priceRef = useRef()
   const firstDateRef = useRef()
 
-  const onChangeUrl = (e) => {
-    setUrl(e.target.value)
+  const onChangeContent = (e) => {
+    setContent(e.target.value)
   }
   const onChangePrice = (e) => {
     setPrice(e.target.value)
   }
-  // 예전엔 주석 처리돼 있어서 날짜를 바꿀 수 없었어요
   const onChangeFirstDate = (e) => {
     setFirstDate(e.target.value)
   }
 
-  // 비어 있는 칸을 찾아 커서를 두고, 비어 있으면 true
   const focusEmptyInput = () => {
-    if (url.trim() === '') {
-      urlRef.current.focus()
+    if (content.trim() === '') {
+      contentRef.current.focus()
       return true
     }
     if (price.trim() === '') {
@@ -47,8 +44,6 @@ const SubEditor = ({ onCreate }) => {
     return false
   }
 
-  // Enter 를 누르면 nextRef 가 가리키는 다음 칸으로 이동
-  // e.nativeEvent.isComposing : 한글을 조합하는 중이면 true → 이때 Enter 는 무시 (글자 중복 방지)
   const onKeytab = (e, nextRef) => {
     if (e.key === 'Enter' && !e.nativeEvent.isComposing) {
       e.preventDefault()
@@ -69,24 +64,21 @@ const SubEditor = ({ onCreate }) => {
       return
     }
 
-    const fullUrl = normalizeUrl(url) // "youtube.com" → "https://youtube.com/"
-    if (!fullUrl) {
-      alert('올바른 주소(URL)를 입력해 주세요. 예: youtube.com')
-      urlRef.current.focus()
-      return
-    }
+    const trimmedContent = content.trim()
+    const matchedUrl = getUrlFromName(trimmedContent) // 목록에 없으면 ''
 
     onCreate({
-      url: fullUrl,
-      content: getNameFromUrl(fullUrl), // 주소에서 만든 한글/영어 이름
+      content: trimmedContent,
+      url: matchedUrl,
       price,
       firstDate,
     })
-    setUrl('')
+
+    setContent('')
     setPrice('')
     setFirstDate(todayString)
 
-    urlRef.current.focus()
+    contentRef.current.focus()
   }
 
   return (
@@ -94,11 +86,11 @@ const SubEditor = ({ onCreate }) => {
       <input
         className='add content'
         type="text"
-        ref={urlRef}
-        value={url}
+        ref={contentRef}
+        value={content}
         onKeyDown={(e) => onKeytab(e, priceRef)}
-        onChange={onChangeUrl}
-        placeholder='구독 주소(URL) 입력  예: youtube.com' />
+        onChange={onChangeContent}
+        placeholder='구독 서비스 입력  예: 유튜브' />
       <input
         className='add price'
         type="text"
@@ -107,7 +99,8 @@ const SubEditor = ({ onCreate }) => {
         onKeyDown={(e) => onKeytab(e, firstDateRef)}
         onChange={onChangePrice}
         placeholder='가격 추가' />
-      <span className="firstDate">구독일</span>
+      <span className='FirstDate-box'>
+        <p className="firstDate-p">구독일</p>
       <input
         className='add firstDate'
         type="date"
@@ -115,7 +108,8 @@ const SubEditor = ({ onCreate }) => {
         value={firstDate}
         onChange={onChangeFirstDate}
         onKeyDown={onKeyDate}
-      />
+        />
+        </span>
       <button onClick={onSubmit}>추가</button>
     </div>
   )

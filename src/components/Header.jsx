@@ -5,7 +5,7 @@ import './Header.css'
 const Header = () => {
   return (
     <header className='Header'>
-      <h2>나의 유료구독 목록</h2>
+      <h2>나의 유료구독 목록🗓️</h2>
       <h1>{new Date().toLocaleDateString("ko-KR",{
         year: "numeric",
         month:"long",
