@@ -1,9 +1,12 @@
 import React, { useRef, useState } from 'react'
 import './SubEditor.css'
 import { getUrlFromName } from '../utils'
+import { useSubStore } from '../context/SubContext'
 
-const SubEditor = ({ onCreate }) => {
-  const [content, setContent] = useState('') // 첫 입력창: 구독 서비스 이름
+const SubEditor = () => {
+  const { createSub } = useSubStore() // 예전의 onCreate props 자리
+
+  const [content, setContent] = useState('')
   const [price, setPrice] = useState('')
 
   const today = new Date()
@@ -18,29 +21,10 @@ const SubEditor = ({ onCreate }) => {
   const priceRef = useRef()
   const firstDateRef = useRef()
 
-  const onChangeContent = (e) => {
-    setContent(e.target.value)
-  }
-  const onChangePrice = (e) => {
-    setPrice(e.target.value)
-  }
-  const onChangeFirstDate = (e) => {
-    setFirstDate(e.target.value)
-  }
-
   const focusEmptyInput = () => {
-    if (content.trim() === '') {
-      contentRef.current.focus()
-      return true
-    }
-    if (price.trim() === '') {
-      priceRef.current.focus()
-      return true
-    }
-    if (firstDate.trim() === '') {
-      firstDateRef.current.focus()
-      return true
-    }
+    if (content.trim() === '') { contentRef.current.focus(); return true }
+    if (price.trim() === '') { priceRef.current.focus(); return true }
+    if (firstDate.trim() === '') { firstDateRef.current.focus(); return true }
     return false
   }
 
@@ -59,15 +43,12 @@ const SubEditor = ({ onCreate }) => {
   }
 
   const onSubmit = () => {
-    const isEmpty = focusEmptyInput()
-    if (isEmpty) {
-      return
-    }
+    if (focusEmptyInput()) return
 
     const trimmedContent = content.trim()
-    const matchedUrl = getUrlFromName(trimmedContent) // 목록에 없으면 ''
+    const matchedUrl = getUrlFromName(trimmedContent)
 
-    onCreate({
+    createSub({
       content: trimmedContent,
       url: matchedUrl,
       price,
@@ -77,7 +58,6 @@ const SubEditor = ({ onCreate }) => {
     setContent('')
     setPrice('')
     setFirstDate(todayString)
-
     contentRef.current.focus()
   }
 
@@ -89,7 +69,7 @@ const SubEditor = ({ onCreate }) => {
         ref={contentRef}
         value={content}
         onKeyDown={(e) => onKeytab(e, priceRef)}
-        onChange={onChangeContent}
+        onChange={(e) => setContent(e.target.value)}
         placeholder='구독 서비스 입력  예: 유튜브' />
       <input
         className='add price'
@@ -97,19 +77,19 @@ const SubEditor = ({ onCreate }) => {
         ref={priceRef}
         value={price}
         onKeyDown={(e) => onKeytab(e, firstDateRef)}
-        onChange={onChangePrice}
+        onChange={(e) => setPrice(e.target.value)}
         placeholder='가격 추가' />
       <span className='FirstDate-box'>
         <p className="firstDate-p">구독일</p>
-      <input
-        className='add firstDate'
-        type="date"
-        ref={firstDateRef}
-        value={firstDate}
-        onChange={onChangeFirstDate}
-        onKeyDown={onKeyDate}
+        <input
+          className='add firstDate'
+          type="date"
+          ref={firstDateRef}
+          value={firstDate}
+          onChange={(e) => setFirstDate(e.target.value)}
+          onKeyDown={onKeyDate}
         />
-        </span>
+      </span>
       <button onClick={onSubmit}>추가</button>
     </div>
   )

@@ -9,8 +9,12 @@ import {
   getUrlFromName,
   normalizeUrl,
 } from '../utils'
+import { useSubStore } from '../context/SubContext'
 
-const SubItem = ({ id, canceled, content, price, firstDate, renewalDate, onUpdate, onDelete, url }) => {
+// props는 이제 목록의 "데이터"만 받습니다 (onUpdate, onDelete는 Context에서 꺼냄)
+const SubItem = ({ id, canceled, content, price, firstDate, renewalDate, url }) => {
+  const { updateSub, deleteSub } = useSubStore()
+
   const [isEdit, setIsEdit] = useState(false)
   const [editUrl, setEditUrl] = useState(url)
   const [editContent, setEditContent] = useState(content)
@@ -30,7 +34,7 @@ const SubItem = ({ id, canceled, content, price, firstDate, renewalDate, onUpdat
     }
   }
 
-  const onChangeCheck = () => onUpdate(id, { canceled: !canceled })
+  const onChangeCheck = () => updateSub(id, { canceled: !canceled })
 
   const onClickUpdate = () => {
     if (isEdit) {
@@ -45,7 +49,7 @@ const SubItem = ({ id, canceled, content, price, firstDate, renewalDate, onUpdat
         }
       }
 
-      onUpdate(id, {
+      updateSub(id, {
         content: editContent.trim(),
         price: editPrice,
         url: fullUrl,
@@ -57,7 +61,7 @@ const SubItem = ({ id, canceled, content, price, firstDate, renewalDate, onUpdat
   }
 
   const onClickDeleteButton = () => {
-    onDelete(id)
+    deleteSub(id)
   }
 
   const onClickGo = () => {
@@ -68,7 +72,6 @@ const SubItem = ({ id, canceled, content, price, firstDate, renewalDate, onUpdat
 
   return (
     <div className={`SubItem ${canceled ? 'canceled' : ''}`}>
-      {/* 1행: 해지 버튼(좌) / 재구독 날짜(우, 해지 시 숨김) */}
       <div className="subcheckbox">
         <button className="cancel" onClick={onChangeCheck}>
           {canceled ? '해지 취소' : '해지'}
@@ -91,59 +94,32 @@ const SubItem = ({ id, canceled, content, price, firstDate, renewalDate, onUpdat
         )}
       </div>
 
-      {/* 본문 영역 */}
       {isEdit ? (
         <div className="edit-fields">
-          <input
-            type="text"
-            className="content"
-            onChange={onChangeEditContent}
-            value={editContent}
-            placeholder="구독 서비스명"
-          />
-          <input
-            type="text"
-            className="url"
-            onChange={(e) => setEditUrl(e.target.value)}
-            value={editUrl}
-            placeholder="주소(비워두면 구글 검색)"
-          />
-          <input
-            type="text"
-            className="price"
-            onChange={(e) => setEditPrice(e.target.value)}
-            value={editPrice}
-            placeholder="금액"
-          />
-          <input
-            type="date"
-            className="firstDate"
-            onChange={(e) => setEditFirstDate(e.target.value)}
-            value={editFirstDate}
-          />
+          <input type="text" className="content" onChange={onChangeEditContent}
+            value={editContent} placeholder="구독 서비스명" />
+          <input type="text" className="url" onChange={(e) => setEditUrl(e.target.value)}
+            value={editUrl} placeholder="주소(비워두면 구글 검색)" />
+          <input type="text" className="price" onChange={(e) => setEditPrice(e.target.value)}
+            value={editPrice} placeholder="금액" />
+          <input type="date" className="firstDate" onChange={(e) => setEditFirstDate(e.target.value)}
+            value={editFirstDate} />
         </div>
       ) : (
         <div className="sub-body">
-          {/* 2행: 컨텐츠 로고 */}
           <div className="sub-logo">
             {faviconUrl && !logoError ? (
-              <img
-                src={faviconUrl}
-                alt={`${content} 로고`}
-                onError={() => setLogoError(true)}
-              />
+              <img src={faviconUrl} alt={`${content} 로고`} onError={() => setLogoError(true)} />
             ) : (
               <span className="logo-fallback">{content.charAt(0)}</span>
             )}
           </div>
-          {/* 3~5행: 이름, 금액, 구독일 */}
           <div className="content">{content}</div>
           <div className="price">{formatPrice(price)}</div>
           <span className="firstDate">구독일 {formatKorean(firstDate)}</span>
         </div>
       )}
 
-      {/* 6행: 이동(좌) / 수정·삭제(우) */}
       <div className="btn-wrap">
         <button className="urlBtn" onClick={onClickGo}>이동</button>
         <div className="action-btns">
